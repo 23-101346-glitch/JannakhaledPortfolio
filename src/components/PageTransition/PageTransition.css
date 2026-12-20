@@ -1,0 +1,93 @@
+.pagetrans {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.pagetrans-plain {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+}
+
+.pagetrans-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.pagetrans-clone {
+  position: fixed;
+  opacity: 0;
+  visibility: hidden;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.5);
+}
+
+/* the curved panels: --top bends the leading edge on the way in, --bottom the trailing edge on the way out */
+.pagetrans-panel {
+  --top: 0;
+  --bottom: 0;
+  position: absolute;
+  left: -10vw;
+  right: -10vw;
+  top: 0;
+  height: 100%;
+  border-radius: 50% 50% 50% 50% / calc(var(--top) * 22vh) calc(var(--top) * 22vh) calc(var(--bottom) * 22vh) calc(var(--bottom) * 22vh);
+}
+
+.pagetrans-panel-back {
+  background: #f5efe2;
+}
+
+.pagetrans-panel-front {
+  display: grid;
+  place-items: center;
+  background: #a3121c;
+  color: #f5efe2;
+  overflow: hidden;
+}
+
+.pagetrans-labelmask {
+  overflow: hidden;
+  padding: 0 0.1em 0.06em;
+}
+
+.pagetrans-label {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.6rem, 13vw, 13rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pagetrans-count,
+.pagetrans-sign {
+  position: absolute;
+  bottom: max(28px, env(safe-area-inset-bottom, 0px));
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.pagetrans-count {
+  left: calc(10vw + var(--gutter));
+}
+
+.pagetrans-sign {
+  right: calc(10vw + var(--gutter));
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}

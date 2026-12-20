@@ -1,0 +1,268 @@
+.spot {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.spot-outer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16vh var(--gutter) 0;
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0b0b0b;
+}
+
+.spot-world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--spot-bg);
+  color: var(--spot-fg);
+  clip-path: inset(0 0 0 0);
+}
+
+.spot-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+}
+
+/* a faint grain over the dark world */
+.spot-grain {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 80% 20%, color-mix(in srgb, var(--spot-accent2) 35%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 10% 90%, color-mix(in srgb, var(--spot-accent) 18%, transparent), transparent 70%),
+    linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--spot-bg) 85%, transparent));
+  pointer-events: none;
+}
+
+.spot-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 14vh var(--gutter) calc(var(--cta-top, 80px) + 3vh);
+}
+
+.spot-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 1vh;
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--spot-accent);
+}
+
+.spot-lock {
+  width: 24px;
+  height: 29px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+.spot-lock rect,
+.spot-lock circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.spot-lock circle {
+  fill: var(--spot-bg);
+}
+
+.spot-shackle {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+}
+
+.spot-title {
+  display: flex;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4rem, 19vw, 22rem);
+  line-height: 0.82;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+  color: var(--spot-fg);
+}
+
+.spot-lettermask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.spot-letter {
+  display: block;
+}
+
+.spot-title .spot-lettermask:nth-child(odd) .spot-letter {
+  color: var(--spot-accent);
+}
+
+.spot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px 5vw;
+  align-items: end;
+  margin-top: 4vh;
+}
+
+.spot-headline {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3.2vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.spot-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spot-feature {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--spot-accent2) 60%, transparent);
+  background: color-mix(in srgb, var(--spot-accent2) 14%, transparent);
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.spot-featurenum {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--spot-accent2);
+  color: var(--spot-bg);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.spot-cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4vh;
+  padding: 16px 18px 16px 26px;
+  border-radius: 999px;
+  background: var(--spot-accent);
+  color: var(--spot-bg);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.spot-ctaarrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--spot-bg);
+  color: var(--spot-accent);
+  transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.spot-cta:hover .spot-ctaarrow,
+.spot-cta:focus-visible .spot-ctaarrow {
+  transform: translateX(6px) rotate(-45deg);
+}
+
+.spot-cta:focus-visible {
+  outline: 2px solid var(--spot-fg);
+  outline-offset: 4px;
+}
+
+/* minimal mode: just the world, laid out */
+.spot-still {
+  height: auto;
+  min-height: 100vh;
+}
+
+.spot-still .spot-outer {
+  display: none;
+}
+
+.spot-still .spot-world {
+  position: relative;
+  min-height: 100vh;
+}
+
+.spot-still .spot-cta {
+  transition: none;
+}
+
+@media (max-width: 720px) {
+  .spot-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spot-content {
+    padding-bottom: 5vh;
+  }
+
+  .spot-feature {
+    font-size: 0.8rem;
+  }
+
+  .spot-outer {
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 12vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .spot-outer {
+    display: none;
+  }
+
+  .spot-world {
+    position: relative;
+    min-height: 100vh;
+  }
+}
+
+.spot-sample {
+  margin-left: 10px;
+}

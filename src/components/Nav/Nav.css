@@ -1,0 +1,280 @@
+/* ── the blended bar: logo + where you are ───────────────────── */
+
+.sitenav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 4vw, 64px);
+  padding: 22px var(--gutter);
+  padding-top: max(22px, env(safe-area-inset-top, 0px));
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.sitenav-logo {
+  display: inline-flex;
+  align-items: flex-start;
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+
+.sitenav-logo sup {
+  font-size: 0.5em;
+  font-weight: 500;
+  margin-left: 1px;
+}
+
+.sitenav-logoword {
+  display: inline-block;
+  transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.sitenav-logo:hover .sitenav-logoword {
+  transform: rotate(-6deg) translateY(-2px);
+}
+
+.sitenav-logo:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.sitenav-crumb {
+  font-family: var(--font-text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.sitenav-crumbmask {
+  display: block;
+  overflow: hidden;
+}
+
+.sitenav-crumbtext {
+  display: block;
+  white-space: nowrap;
+}
+
+/* ── the glass controls ──────────────────────────────────────── */
+
+.sitenav-controls {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.sitenav-hidden {
+  transform: translateY(-140%);
+}
+
+/* over the open menu the bar stops inverting and goes ivory */
+.sitenav.sitenav-open {
+  mix-blend-mode: normal;
+  color: #f5efe2;
+}
+
+.sitenav-talk,
+.sitenav-menubtn {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  color: #0b0b0b;
+  text-decoration: none;
+  font-family: var(--font-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  background:
+    radial-gradient(120% 140% at 18% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(236, 234, 228, 0.34));
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    0 0 0 1px rgba(20, 20, 18, 0.08),
+    0 14px 30px -18px rgba(0, 0, 0, 0.35);
+  transition: background 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sitenav-talk {
+  padding: 0 18px;
+}
+
+/* text that rolls up to a copy of itself on hover (the mask clips the copy) */
+.sitenav-rollmask {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.2em;
+  line-height: 1.2;
+}
+
+.sitenav-roll {
+  position: relative;
+  display: inline-block;
+}
+
+.sitenav-roll::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.sitenav-roll {
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.sitenav-talk:hover .sitenav-roll {
+  transform: translateY(-100%);
+}
+
+.sitenav-menubtn {
+  gap: 12px;
+  padding: 0 8px 0 18px;
+}
+
+.sitenav-menulabel {
+  display: grid;
+  overflow: hidden;
+  height: 1.2em;
+  line-height: 1.2;
+}
+
+.sitenav-menuword {
+  grid-area: 1 / 1;
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.sitenav-menuword:last-child {
+  transform: translateY(110%);
+}
+
+.sitenav-open .sitenav-menuword:first-child {
+  transform: translateY(-110%);
+}
+
+.sitenav-open .sitenav-menuword:last-child {
+  transform: translateY(0);
+}
+
+.sitenav-burger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #a3121c;
+  transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1), background 0.4s ease;
+}
+
+.sitenav-burger span {
+  position: absolute;
+  width: 12px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: #f5efe2;
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.sitenav-burger span:first-child {
+  transform: translateY(-2.5px);
+}
+
+.sitenav-burger span:last-child {
+  transform: translateY(2.5px);
+}
+
+.sitenav-menubtn:hover .sitenav-burger {
+  transform: scale(1.12) rotate(90deg);
+}
+
+.sitenav-open .sitenav-burger span:first-child {
+  transform: rotate(45deg);
+}
+
+.sitenav-open .sitenav-burger span:last-child {
+  transform: rotate(-45deg);
+}
+
+/* over the red menu, the glass turns ivory */
+.sitenav-open .sitenav-menubtn,
+.sitenav-open .sitenav-talk {
+  background: #f5efe2;
+  color: #a3121c;
+  box-shadow: none;
+}
+
+.sitenav-open .sitenav-burger {
+  background: #0b0b0b;
+}
+
+.sitenav-talk:focus-visible,
+.sitenav-menubtn:focus-visible {
+  outline: 2px solid #0b0b0b;
+  outline-offset: 3px;
+}
+
+/* minimal mode: no motion in the bar */
+.app-minimal .sitenav,
+.app-minimal .sitenav-controls,
+.app-minimal .sitenav-menuword,
+.app-minimal .sitenav-burger,
+.app-minimal .sitenav-burger span,
+.app-minimal .sitenav-roll,
+.app-minimal .sitenav-logoword {
+  transition: none;
+}
+
+@media (max-width: 720px) {
+  .sitenav {
+    padding: 18px var(--gutter);
+    padding-top: max(18px, env(safe-area-inset-top, 0px));
+  }
+
+  .sitenav-crumb {
+    display: none;
+  }
+
+  .sitenav-controls {
+    top: max(10px, env(safe-area-inset-top, 0px));
+  }
+
+  .sitenav-talk {
+    display: none;
+  }
+
+  .sitenav-talk,
+  .sitenav-menubtn {
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sitenav,
+  .sitenav-controls,
+  .sitenav-menuword,
+  .sitenav-burger,
+  .sitenav-burger span {
+    transition-duration: 0.01s;
+  }
+}

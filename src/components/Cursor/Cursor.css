@@ -1,0 +1,75 @@
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 400;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cursor-on {
+  opacity: 1;
+}
+
+/* the blend has to sit on the fixed layer itself to see the page underneath */
+.cursor-blend {
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: absolute;
+  left: -16px;
+  top: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease, border-color 0.3s ease;
+}
+
+.cursor-link .cursor-ring {
+  transform: scale(1.8);
+  border-width: 1px;
+}
+
+.cursor-down .cursor-ring {
+  transform: scale(0.7);
+}
+
+.cursor-link.cursor-down .cursor-ring {
+  transform: scale(1.4);
+  background: #fff;
+}
+
+/* the labelled bubble */
+.cursor-text {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  border-radius: 50%;
+  background: #a3121c;
+  color: #f5efe2;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transform: scale(0);
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.cursor-label .cursor-text {
+  transform: scale(1);
+}
+
+.cursor-label .cursor-ring {
+  transform: scale(0);
+}

@@ -1,0 +1,84 @@
+.heromin {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  visibility: hidden;
+  opacity: 0;
+  color: #0b0b0b;
+  pointer-events: none;
+}
+
+.heromin-line {
+  display: block;
+}
+
+.heromin-line-strong {
+  font-weight: 600;
+}
+
+.heromin-top {
+  position: absolute;
+  top: 16%;
+  right: 36px;
+  text-align: right;
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.heromin-title {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 6vh;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18.6vw;
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+}
+
+.heromin-webrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 3.4vw;
+}
+
+.heromin-word {
+  display: block;
+}
+
+.heromin-meta {
+  padding-top: 0.2em;
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+@media (max-width: 720px) {
+  .heromin-top {
+    top: 12%;
+    right: 20px;
+    font-size: 12px;
+  }
+
+  .heromin-title {
+    left: 12px;
+    right: 12px;
+    bottom: 13vh;
+    font-size: 21vw;
+  }
+
+  .heromin-webrow {
+    flex-direction: column-reverse;
+    gap: 3vh;
+  }
+
+  .heromin-meta {
+    padding: 0 0 0 8px;
+    font-size: 12px;
+  }
+}

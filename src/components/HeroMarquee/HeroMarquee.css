@@ -1,0 +1,91 @@
+.heromarquee {
+  --hm-red: #a3121c;
+  --hm-ivory: #f5efe2;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heromarquee-line {
+  position: absolute;
+  left: -10vw;
+  right: -10vw;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* line 1: red type straight on the page */
+.heromarquee-line-red {
+  top: 13%;
+  rotate: -3deg;
+  color: var(--hm-red);
+}
+
+/* line 2: ivory type on a deep red band so it reads on white */
+.heromarquee-line-ivory {
+  top: 74%;
+  rotate: 2deg;
+  padding-block: 0.12em 0.08em;
+  background: var(--hm-red);
+  color: var(--hm-ivory);
+}
+
+.heromarquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: heromarquee-rtl 34s linear infinite;
+}
+
+.heromarquee-line-ivory .heromarquee-track {
+  animation-name: heromarquee-ltr;
+  animation-duration: 38s;
+}
+
+.heromarquee-phrase {
+  flex: none;
+  padding-right: 0.45em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.2rem, 9.5vw, 10rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+@keyframes heromarquee-rtl {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes heromarquee-ltr {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@media (max-width: 720px) {
+  .heromarquee-line-red {
+    top: 14%;
+  }
+
+  .heromarquee-line-ivory {
+    top: 81%;
+  }
+
+  .heromarquee-track {
+    animation-duration: 22s;
+  }
+
+  .heromarquee-line-ivory .heromarquee-track {
+    animation-duration: 25s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heromarquee-track {
+    animation: none;
+  }
+}

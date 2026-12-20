@@ -1,0 +1,79 @@
+.tunnel {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent; /* the site's paper and contour lines, like every other section */
+  color: var(--ink, #0b0b0b);
+}
+
+.tuncanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* coming out into the light at the far end, which then settles into the quiet ending */
+.tunlight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.92); /* out of the tunnel, back onto the white page */
+}
+
+.tunhint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  margin: 0;
+  text-align: center;
+  font: 500 11px/1 var(--font-text, sans-serif);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted, #6b6b68);
+  pointer-events: none;
+}
+
+/* the ending: only the tagline */
+.tunend {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--gutter, 24px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform, filter;
+}
+
+.tunline {
+  display: grid;
+  gap: 0.12em;
+  max-width: 18ch;
+  margin: 0;
+  font-family: 'Instrument Serif', 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(40px, 6.4vw, 112px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink, #0b0b0b);
+}
+
+.tunline-two {
+  color: #a3121c;
+}
+
+.tunnel-flat .tunend {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+.tunnel-flat .tunlight {
+  opacity: 1;
+}

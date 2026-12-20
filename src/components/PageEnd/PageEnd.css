@@ -1,0 +1,36 @@
+.pageend {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 12vh var(--gutter) 4vh;
+  text-align: center;
+}
+
+.pageend-question {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #a3121c;
+}
+
+.pageend-link {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 7vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  color: #0b0b0b;
+  text-decoration: none;
+  background: linear-gradient(#a3121c, #a3121c) 0 92% / 0 0.08em no-repeat;
+  transition: background-size 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.pageend-link:hover,
+.pageend-link:focus-visible {
+  background-size: 100% 0.08em;
+  outline: none;
+}
+
+.app-minimal .pageend-link {
+  transition: none;
+}

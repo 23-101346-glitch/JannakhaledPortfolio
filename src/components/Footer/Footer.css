@@ -1,0 +1,312 @@
+.footer {
+  position: relative;
+  padding: 22vh var(--gutter) 28px;
+  color: var(--ink);
+}
+
+.footer-kicker {
+  margin: 0 0 2vh;
+  font-family: var(--font-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.footer-mail {
+  display: inline-flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.4rem, 13vw, 15rem);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+}
+
+.footer-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.footer-bigline {
+  display: inline-block;
+  transform-origin: 0 100%;
+  transition: color 0.4s ease;
+}
+
+.footer-mail:hover .footer-bigline,
+.footer-mail:focus-visible .footer-bigline {
+  color: #ff4d1a;
+}
+
+.footer-mail:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 8px;
+}
+
+.footer-sitemap {
+  margin-top: 14vh;
+}
+
+.footer-compact .footer-sitemap {
+  margin-top: 0;
+}
+
+.footer-sitemaplist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(16px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-sitemaplink {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  letter-spacing: -0.02em;
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(#a3121c, #a3121c) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.footer-sitemaplink:hover,
+.footer-sitemaplink:focus-visible {
+  background-size: 100% 2px;
+  outline: none;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 4vh;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── the note to the floating button ──────────────────────── */
+
+.footer {
+  padding-bottom: calc(var(--cta-top, 80px) + 24px); /* the docked button never covers the footer */
+}
+
+.footer-note {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin-top: 6vh;
+  /* start just right of the docked button so the arrow lands on it */
+  margin-left: max(0px, calc(var(--cta-right, 320px) - var(--gutter) + 8px));
+  max-width: 34ch;
+}
+
+.footer-notearrow {
+  position: absolute;
+  right: 100%;
+  top: 0.6em;
+  width: 170px;
+  height: 110px;
+  margin-right: -40px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.footer-notestroke {
+  fill: none;
+  stroke: #a3121c;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.footer-note-drawn .footer-notestroke {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.footer-note-drawn .footer-notehead {
+  transition-delay: 0.9s;
+  transition-duration: 0.25s;
+}
+
+.footer-notetext {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #a3121c;
+  rotate: -3deg;
+}
+
+@media (max-width: 720px) {
+  .footer-note {
+    margin-left: 0;
+    padding-left: 18px;
+    margin-top: 4vh;
+    margin-bottom: 84px;
+  }
+
+  /* on a phone the note sits above the button: the arrow swoops down to it */
+  .footer-notearrow {
+    right: auto;
+    left: 4px;
+    top: calc(100% + 10px);
+    width: 120px;
+    height: 78px;
+    margin: 0;
+    rotate: -30deg;
+    transform-origin: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-note-drawn .footer-notestroke {
+    transition: none;
+  }
+}
+
+/* ── big CTA: letters ripple, the badge spins ─────────────── */
+
+.footer-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-letter {
+  display: inline-block;
+  transition: transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1), color 0.4s ease;
+  transition-delay: calc(var(--i) * 22ms);
+}
+
+.footer-mail:hover .footer-letter,
+.footer-mail:focus-visible .footer-letter {
+  transform: translateY(-0.08em) rotate(-3deg);
+}
+
+.footer-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(110px, 11vw, 170px);
+  aspect-ratio: 1;
+  margin-bottom: 1vw;
+}
+
+.footer-badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: footer-spin 14s linear infinite;
+}
+
+.footer-badge text {
+  font-family: var(--font-text);
+  font-size: 11.4px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: #0b0b0b;
+}
+
+.footer-badgestar {
+  display: grid;
+  place-items: center;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #a3121c;
+  color: #f5efe2;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+}
+
+@keyframes footer-spin {
+  to { transform: rotate(360deg); }
+}
+
+.app-minimal .footer-badge svg,
+.app-minimal .footer-letter {
+  animation: none;
+  transition: none;
+}
+
+.footer-compact {
+  padding-top: 10vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-badge svg {
+    animation: none;
+  }
+
+  .footer-letter {
+    transition: none;
+  }
+}
+
+/* the way into inspect mode: press I anywhere, or click this */
+.footinspect {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.footinspect:hover,
+.footinspect:focus-visible {
+  opacity: 1;
+  color: #a3121c;
+}
+
+.footinspect kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px currentColor, 0 2px 0 currentColor;
+  font: 600 11px/1 ui-monospace, Menlo, monospace;
+}

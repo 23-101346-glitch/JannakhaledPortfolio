@@ -1,0 +1,315 @@
+.workfolder {
+  position: relative;
+  display: block;
+  width: min(560px, 84vw);
+  aspect-ratio: 500 / 400;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0b0b0b;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  perspective: 1400px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.workfolder:focus-visible {
+  outline: 2px solid #0b0b0b;
+  outline-offset: 18px;
+  border-radius: 28px;
+}
+
+/* idle bob */
+.workfolder-float {
+  position: absolute;
+  inset: 0;
+  display: block;
+  animation: workfolder-bob 6s ease-in-out infinite;
+}
+
+.workfolder-body {
+  --fx: 0;
+  --fy: 0;
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--fy) * -5deg)) rotateY(calc(var(--fx) * 7deg)) translateY(0);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.workfolder:hover .workfolder-body,
+.workfolder:focus-visible .workfolder-body {
+  transform: rotateX(calc(var(--fy) * -5deg)) rotateY(calc(var(--fx) * 7deg)) translateY(-14px);
+}
+
+/* ── frosted glass sheets ─────────────────────────────────── */
+
+.workfolder-back,
+.workfolder-front {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.workfolder-back {
+  background:
+    radial-gradient(90% 60% at 80% 10%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, rgba(236, 236, 232, 0.38), rgba(214, 214, 208, 0.3));
+  -webkit-backdrop-filter: blur(8px) saturate(1.1);
+  backdrop-filter: blur(8px) saturate(1.1);
+}
+
+.workfolder-front {
+  background:
+    radial-gradient(110% 70% at 16% 30%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 58%),
+    linear-gradient(176deg, rgba(255, 255, 255, 0.34) 20%, rgba(236, 236, 232, 0.26) 70%, rgba(248, 248, 244, 0.4));
+  -webkit-backdrop-filter: blur(13px) saturate(1.25);
+  backdrop-filter: blur(13px) saturate(1.25);
+  transform-origin: 50% 100%;
+}
+
+/* fine condensation: grain + soft milky patches */
+.workfolder-fog {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  background-image:
+    radial-gradient(40% 30% at 70% 70%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0)),
+    radial-gradient(30% 25% at 25% 80%, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 180px 180px;
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+}
+
+.workfolder-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* a dark hairline for the white page, a bright one for the glass lip */
+.workfolder-edgeshade {
+  stroke: rgba(20, 20, 18, 0.16);
+  stroke-width: 1px;
+}
+
+.workfolder-edgelight {
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 1.4px;
+  transform: translate(0.6px, 0.8px);
+}
+
+/* project covers peeking out */
+.workfolder-thumbs {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* its own layer: the cards can stack among themselves but never above the glass front */
+  display: block;
+}
+
+.workfolder-flight {
+  position: absolute;
+  display: block;
+  width: 31%;
+  aspect-ratio: 3 / 4.3;
+  will-change: transform;
+}
+
+.workfolder-filmstrip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.28)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
+
+.workfolder-filmband {
+  fill: #141312;
+  stroke: #2a2826;
+  stroke-width: 1px;
+}
+
+/* a faint reflection running along the strip */
+.workfolder-filmsheen {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-linecap: round;
+}
+
+/* sprocket holes along both edges */
+.workfolder-filmholes {
+  fill: none;
+  stroke: #ece7dc;
+  stroke-linecap: butt;
+}
+
+.workfolder-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* deep pieces don't lift on hover — they live inside the pocket */
+.workfolder:hover .workfolder-flight-deep .workfolder-thumb,
+.workfolder:focus-visible .workfolder-flight-deep .workfolder-thumb {
+  transform: rotate(var(--rot));
+}
+
+.workfolder-thumb {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.6);
+  transform: rotate(var(--rot)) translateY(0);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * 40ms);
+}
+
+.workfolder:hover .workfolder-thumb,
+.workfolder:focus-visible .workfolder-thumb {
+  transform: rotate(calc(var(--rot) * 1.4)) translateY(-16%);
+}
+
+/* ── type on the glass ────────────────────────────────────── */
+
+.workfolder-label {
+  position: absolute;
+  left: 7%;
+  bottom: 11%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.workfolder-kicker {
+  font-family: var(--font-text);
+  font-size: clamp(0.8rem, 1.6vw, 1.05rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(11, 11, 11, 0.6);
+}
+
+.workfolder-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 8vw, 4.6rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+.workfolder-cta {
+  position: absolute;
+  right: 7%;
+  top: 51%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-text);
+  font-size: clamp(0.66rem, 1.2vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.workfolder-arrow {
+  width: 26px;
+  height: 26px;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.workfolder:hover .workfolder-arrow,
+.workfolder:focus-visible .workfolder-arrow {
+  transform: translateX(6px);
+}
+
+.workfolder-shadow {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -16%;
+  display: block;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0));
+  filter: blur(6px);
+  animation: workfolder-shadow 6s ease-in-out infinite;
+  transition: opacity 0.5s ease;
+}
+
+.workfolder:hover .workfolder-shadow {
+  opacity: 0.7;
+}
+
+@keyframes workfolder-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes workfolder-shadow {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.9); }
+}
+
+/* minimal mode / reduced motion: completely still */
+.workfolder-still .workfolder-float,
+.workfolder-still .workfolder-shadow {
+  animation: none;
+}
+
+.workfolder-still .workfolder-body,
+.workfolder-still .workfolder-thumb,
+.workfolder-still .workfolder-arrow {
+  transition: none;
+}
+
+.workfolder-still:hover .workfolder-body,
+.workfolder-still:hover .workfolder-arrow {
+  transform: none;
+}
+
+.workfolder-still .workfolder-thumb,
+.workfolder-still:hover .workfolder-thumb {
+  transform: rotate(var(--rot));
+}
+
+@media (max-width: 720px) {
+  .workfolder {
+    width: 88vw;
+  }
+
+  .workfolder-thumb {
+    border-radius: 7px;
+  }
+
+  .workfolder-cta {
+    top: 50%;
+    gap: 6px;
+  }
+
+  .workfolder-arrow {
+    width: 18px;
+    height: 18px;
+  }
+}

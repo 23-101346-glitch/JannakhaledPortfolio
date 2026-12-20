@@ -1,0 +1,92 @@
+.datastate {
+  min-height: 70vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 120px var(--gutter);
+  text-align: center;
+}
+
+.datastate-empty {
+  min-height: 0;
+  padding: 80px var(--gutter);
+}
+
+.datastate-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.datastate-text {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.datastate-button {
+  margin-top: 8px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 14px/1 var(--font-text);
+  cursor: pointer;
+}
+
+.datastate-button:focus-visible {
+  outline: 2px solid #ff4d1a;
+  outline-offset: 3px;
+}
+
+.datastate-spinner {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: datastate-spin 0.8s linear infinite;
+}
+
+@keyframes datastate-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .datastate-spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* "sample project" marker used on cards and case studies */
+.samplebadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #0b0b0b;
+  color: #fff;
+  font: 600 11px/1 var(--font-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.samplebadge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffcf6b;
+}

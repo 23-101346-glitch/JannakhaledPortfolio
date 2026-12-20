@@ -1,0 +1,136 @@
+.pocket {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #a3121c 0%, #7e0d15 100%);
+  color: #fff;
+}
+
+.pocketstage {
+  position: absolute;
+  inset: 0;
+  perspective: 1200px;
+  perspective-origin: 50% 60%;
+  transform-style: preserve-3d;
+}
+
+.pockethead {
+  position: absolute;
+  top: clamp(80px, 12vh, 130px);
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 0 var(--gutter, 24px);
+  text-align: center;
+  z-index: 4;
+}
+
+.pocketeyebrow {
+  margin: 0;
+  font: 500 11px/1 ui-monospace, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffc9c9;
+}
+
+.pockettitle {
+  margin: 0;
+  font-family: 'Instrument Serif', 'Times New Roman', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(36px, 5vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.pocketlink {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  font: 600 13px/1 var(--font-text, sans-serif);
+  text-decoration: none;
+}
+
+.pocketworld {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54%;
+  display: grid;
+  gap: 18px;
+  transform-style: preserve-3d;
+}
+
+.pocketrow {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  margin-left: 50%;
+  translate: -50% 0;
+  will-change: transform;
+}
+
+.pocketcard {
+  display: block;
+  width: clamp(150px, 15vw, 260px);
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+}
+
+.pocketcard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.pocketphone {
+  position: absolute;
+  left: 50%;
+  bottom: -6vh;
+  width: clamp(190px, 19vw, 300px);
+  aspect-ratio: 9 / 19;
+  padding: 10px;
+  border-radius: 38px;
+  background: #0b0b0b;
+  box-shadow: 0 0 0 2px #2a2a2a, 0 60px 90px -30px rgba(0, 0, 0, 0.7), inset 0 0 0 1px #444;
+  transform-origin: 50% 100%;
+  z-index: 5;
+  will-change: transform;
+}
+
+.pocketscreen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 29px;
+  overflow: hidden;
+  background: #06181e;
+}
+
+.pocketscreen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.pocketnotch {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 30%;
+  height: 22px;
+  margin-left: -15%;
+  border-radius: 999px;
+  background: #0b0b0b;
+}

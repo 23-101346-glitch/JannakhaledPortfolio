@@ -1,0 +1,260 @@
+.process {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  color: #0b0b0b;
+}
+
+.process-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: 4vw;
+  align-items: center;
+  height: 100%;
+  padding: 11vh var(--gutter) calc(var(--cta-top, 80px) + 2vh);
+}
+
+.process-side {
+  display: flex;
+  flex-direction: column;
+  gap: 3vh;
+  min-width: 0;
+}
+
+.process-kicker {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.process-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, min(4.2vw, 7vh), 5rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+
+.process-title em {
+  font-style: normal;
+  color: #a3121c;
+}
+
+.process-stepsrow {
+  display: flex;
+  gap: 18px;
+}
+
+.pr-progress {
+  position: relative;
+  flex: none;
+  width: 2px;
+  border-radius: 2px;
+  background: rgba(11, 11, 11, 0.12);
+  overflow: hidden;
+}
+
+.pr-progressfill {
+  position: absolute;
+  inset: 0;
+  background: #a3121c;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+
+.process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.process-step {
+  display: grid;
+  grid-template-columns: 2.4em 1fr;
+  align-items: baseline;
+  color: rgba(11, 11, 11, 0.28);
+  transition: color 0.45s ease;
+}
+
+.process-stepnum {
+  font-family: var(--font-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.process-stepname {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, min(2vw, 3.6vh), 2.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  transform-origin: 0 50%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.process-steptext {
+  grid-column: 2;
+  max-width: 34ch;
+  max-height: 0;
+  overflow: hidden;
+  font-family: var(--font-text);
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: #3b3a35;
+  opacity: 0;
+  transition: max-height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease, margin 0.6s ease;
+}
+
+.process-step-on {
+  color: #0b0b0b;
+}
+
+.process-step-on .process-stepname {
+  transform: translateX(6px);
+}
+
+.process-step-on .process-steptext {
+  max-height: 6em;
+  margin: 6px 0 10px;
+  opacity: 1;
+}
+
+/* ── the screen ───────────────────────────────────────────── */
+
+.process-stage {
+  min-width: 0;
+  perspective: 1400px;
+}
+
+.process-device {
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(11, 11, 11, 0.1),
+    0 50px 90px -40px rgba(0, 0, 0, 0.35);
+  transform: rotateY(-8deg) rotateX(4deg);
+  transform-origin: 30% 50%;
+}
+
+.process-devicebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(11, 11, 11, 0.08);
+  background: #f5efe2;
+}
+
+.process-devicebar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(11, 11, 11, 0.15);
+}
+
+.process-devicebar span:first-child {
+  background: #a3121c;
+}
+
+.process-devicebar em {
+  margin-left: 10px;
+  font-family: var(--font-text);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6b6960;
+}
+
+.process-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pr-sketch,
+.pr-wire {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* still / minimal: show the finished UI */
+.process-still {
+  height: auto;
+}
+
+.process-still .process-inner {
+  padding: 16vh var(--gutter);
+}
+
+.process-still .process-step {
+  color: #0b0b0b;
+}
+
+.process-still .process-steptext {
+  max-height: none;
+  margin: 4px 0 10px;
+  opacity: 1;
+}
+
+.process-still .process-step-on .process-stepname {
+  transform: none;
+}
+
+.process-still .pr-progress,
+.process-still .pr-notes,
+.process-still .pr-sketches,
+.process-still .pr-wires,
+.process-still .pr-screen2,
+.process-still .pr-ripple,
+.process-still .pr-cursor {
+  display: none;
+}
+
+.process-still .process-device {
+  transform: none;
+}
+
+@media (max-width: 860px) {
+  .process-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 3vh;
+    padding: 10vh var(--gutter) 4vh;
+  }
+
+  .process-stage {
+    order: 2;
+  }
+
+  .process-side {
+    gap: 2vh;
+  }
+
+  .process-title {
+    font-size: clamp(1.9rem, 8vw, 3rem);
+  }
+
+  /* only the active step on a phone */
+  .process:not(.process-still) .process-step:not(.process-step-on) {
+    display: none;
+  }
+
+  .process-device {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-step,
+  .process-stepname,
+  .process-steptext {
+    transition: none;
+  }
+}

@@ -1,0 +1,224 @@
+.bits {
+  position: relative;
+  padding: 16vh var(--gutter) 6vh;
+  color: #0b0b0b;
+}
+
+.bits-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 30px;
+}
+
+.bits-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 8vw, 8.4rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+
+.bits-titlemask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.bits-titleword {
+  display: block;
+}
+
+.bits-titleword-soft {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #0b0b0b;
+}
+
+.bits-hint {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 700;
+  color: #a3121c;
+  transform: rotate(-4deg);
+}
+
+/* ── the desk ─────────────────────────────────────────────── */
+
+.bits-desk {
+  position: relative;
+  height: clamp(520px, 72vh, 720px);
+  margin: 4vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bits-card {
+  position: absolute;
+  left: var(--slot-x);
+  top: var(--slot-y);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: clamp(180px, 17vw, 250px);
+  padding: 18px 18px 20px;
+  border-radius: 22px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow:
+    0 0 0 1px rgba(11, 11, 11, 0.08),
+    0 30px 50px -30px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 0.4s ease;
+}
+
+.bits-card:hover {
+  box-shadow:
+    0 0 0 1px rgba(11, 11, 11, 0.1),
+    0 40px 70px -30px rgba(0, 0, 0, 0.5);
+}
+
+.bits-card-held {
+  cursor: grabbing;
+  box-shadow:
+    0 0 0 1px rgba(11, 11, 11, 0.12),
+    0 60px 90px -30px rgba(0, 0, 0, 0.55);
+}
+
+.bits-glyph {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.bits-glyph svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bits-cardtitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.bits-cardnote {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.05;
+  opacity: 0.85;
+}
+
+/* tones */
+.bits-card-dark {
+  background: #0c0a08;
+  color: #efe6d2;
+}
+
+.bits-card-dark .bits-glyph {
+  color: #c9a24a;
+}
+
+.bits-card-ivory {
+  background: #f5efe2;
+}
+
+.bits-card-red {
+  background: #a3121c;
+  color: #f5efe2;
+}
+
+.bits-card-lime {
+  background: #dff36b;
+}
+
+.bits-card-blue {
+  background: #cfe2ff;
+}
+
+.bits-card-glass {
+  background:
+    radial-gradient(120% 90% at 20% 0%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 60%),
+    rgba(240, 240, 236, 0.45);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(11, 11, 11, 0.08),
+    0 30px 50px -30px rgba(0, 0, 0, 0.45);
+}
+
+/* little living details */
+.bits-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bits-flicker 1.6s ease-in-out infinite;
+}
+
+@keyframes bits-flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); }
+  30% { transform: scale(0.92, 1.08) rotate(-4deg); }
+  60% { transform: scale(1.05, 0.94) rotate(3deg); }
+}
+
+.bits-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: bits-bar 1.1s ease-in-out infinite;
+}
+
+@keyframes bits-bar {
+  50% { transform: scaleY(0.4); }
+}
+
+.bits-still .bits-flame,
+.bits-still .bits-bar {
+  animation: none;
+}
+
+@media (max-width: 860px) {
+  .bits-desk {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    height: auto;
+  }
+
+  .bits-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    cursor: default;
+  }
+
+  .bits-hint {
+    display: none;
+  }
+
+  .bits-cardtitle {
+    font-size: 1.1rem;
+  }
+
+  .bits-cardnote {
+    font-size: 1.1rem;
+  }
+
+  .bits-glyph {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bits-flame,
+  .bits-bar {
+    animation: none;
+  }
+}

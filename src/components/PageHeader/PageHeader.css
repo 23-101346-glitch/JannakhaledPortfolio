@@ -1,0 +1,70 @@
+.pagehead {
+  position: relative;
+  padding: clamp(120px, 20vh, 200px) var(--gutter) clamp(40px, 7vh, 80px);
+  color: #0b0b0b;
+}
+
+.pagehead-kicker {
+  margin: 0 0 2vh;
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pagehead-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.22em;
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.4rem, 11vw, 12rem);
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+.pagehead-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.04em 0.08em 0;
+}
+
+.pagehead-word {
+  display: block;
+}
+
+.pagehead-accent {
+  color: transparent;
+  -webkit-text-stroke: 2px #0b0b0b;
+}
+
+.pagehead-line {
+  display: block;
+  height: 2px;
+  margin: clamp(28px, 5vh, 56px) 0 clamp(20px, 3vh, 32px);
+  background: #0b0b0b;
+  transform-origin: 0 50%;
+}
+
+.pagehead-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 40px;
+}
+
+.pagehead-intro {
+  max-width: 46ch;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.45rem);
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .pagehead-accent {
+    -webkit-text-stroke-width: 1.4px;
+  }
+}

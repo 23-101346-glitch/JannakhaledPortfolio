@@ -1,0 +1,57 @@
+.reel {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--paper, #fff);
+}
+
+.reelstage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.reeltitle {
+  position: relative;
+  max-width: 15ch;
+  margin: 0;
+  padding: 0 var(--gutter, 24px);
+  font-family: 'Instrument Serif', 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(44px, 8.2vw, 138px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink, #0b0b0b);
+  will-change: filter, opacity, transform;
+}
+
+.reelword-em {
+  font-style: italic;
+  color: #a3121c;
+}
+
+.reelhint {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font: 500 11px/1 var(--font-text, sans-serif);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted, #6b6b68);
+}
+
+/* the ribbon (three.js) lives on the screen, from the hero down into the folder: above the page, under the nav */
+.reelcanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 40;
+  pointer-events: none;
+}

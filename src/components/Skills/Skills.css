@@ -1,0 +1,99 @@
+.skills {
+  position: relative;
+  padding: 10vh 0 4vh;
+  overflow: hidden;
+}
+
+.skills-row {
+  overflow: hidden;
+  padding: 0.6vh 0;
+}
+
+.skills-row:first-child {
+  background: #a3121c;
+  color: #f5efe2;
+}
+
+.skills-row:last-child {
+  color: #0b0b0b;
+}
+
+.skills-track {
+  display: flex;
+  width: max-content;
+}
+
+.skills-set {
+  display: flex;
+  flex: none;
+}
+
+.skills-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding-right: 0.35em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 7vw, 7.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.skills-word-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+
+.skills-row:first-child .skills-word-outline {
+  -webkit-text-stroke-color: #f5efe2;
+}
+
+.skills-row:last-child .skills-word-outline {
+  -webkit-text-stroke-color: #0b0b0b;
+}
+
+.skills-star {
+  width: 0.5em;
+  height: 0.5em;
+  fill: currentColor;
+}
+
+.skills-row:last-child .skills-star {
+  fill: #a3121c;
+}
+
+/* minimal: the words simply wrap */
+.skills-still .skills-track {
+  width: auto;
+}
+
+.skills-still .skills-set {
+  flex-wrap: wrap;
+  padding: 0 var(--gutter);
+}
+
+.skills-still .skills-set[aria-hidden='true'] {
+  display: none;
+}
+
+.skills-still .skills-item {
+  font-size: clamp(1.8rem, 4.4vw, 4.6rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-track {
+    width: auto;
+  }
+
+  .skills-set {
+    flex-wrap: wrap;
+    padding: 0 var(--gutter);
+  }
+
+  .skills-set[aria-hidden='true'] {
+    display: none;
+  }
+}

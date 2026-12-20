@@ -1,0 +1,231 @@
+.work {
+  --wk-base: #1c0b06;
+  --wk-ivory: #fbf1df;
+  --work-ox: 50%;
+  --work-oy: 60%;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 26vh var(--gutter) 4vh;
+  overflow-x: clip; /* no sideways scroll, but the folder may sit low without being cut off */
+  color: #0b0b0b;
+  transition: color 0.9s ease 0.25s;
+}
+
+/* after the folder is opened: a new, warm room */
+.work-entered {
+  color: var(--wk-ivory);
+}
+
+/* ── cinematic gradient background ────────────────────────── */
+
+.workbg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--wk-base);
+  /* closed: hidden inside the folder. open: grows to fill the section */
+  clip-path: circle(0px at var(--work-ox) var(--work-oy));
+  opacity: 0;
+  transition:
+    clip-path 1.5s cubic-bezier(0.7, 0, 0.18, 1),
+    opacity 0.6s ease;
+}
+
+.work-entered .workbg {
+  clip-path: circle(150vmax at var(--work-ox) var(--work-oy));
+  opacity: 1;
+  transition:
+    clip-path 1.6s cubic-bezier(0.65, 0, 0.2, 1) 0.15s,
+    opacity 0.5s ease 0.1s;
+}
+
+.workbg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+.workbg-blob-amber {
+  left: -15%;
+  top: 4%;
+  width: 85%;
+  height: 70%;
+  background: radial-gradient(closest-side, #f2a33a, rgba(226, 132, 30, 0.75) 45%, rgba(200, 110, 20, 0));
+  animation: workbg-drift-a 26s ease-in-out infinite alternate;
+}
+
+.workbg-blob-orange {
+  right: -20%;
+  top: -6%;
+  width: 75%;
+  height: 65%;
+  background: radial-gradient(closest-side, #d9781c, rgba(170, 82, 12, 0.7) 50%, rgba(140, 60, 10, 0));
+  animation: workbg-drift-b 32s ease-in-out infinite alternate;
+}
+
+.workbg-blob-dark {
+  left: 18%;
+  top: 46%;
+  width: 70%;
+  height: 46%;
+  background: radial-gradient(closest-side, #0c0403, rgba(20, 6, 4, 0.85) 50%, rgba(20, 6, 4, 0));
+  animation: workbg-drift-c 24s ease-in-out infinite alternate;
+}
+
+.workbg-blob-burgundy {
+  right: -18%;
+  bottom: -18%;
+  width: 80%;
+  height: 65%;
+  background: radial-gradient(closest-side, #8c1214, rgba(100, 10, 14, 0.75) 50%, rgba(80, 8, 10, 0));
+  animation: workbg-drift-b 28s ease-in-out infinite alternate-reverse;
+}
+
+.workbg-blob-red {
+  left: 22%;
+  bottom: -22%;
+  width: 55%;
+  height: 50%;
+  background: radial-gradient(closest-side, #c2361b, rgba(170, 36, 18, 0.6) 50%, rgba(150, 30, 15, 0));
+  animation: workbg-drift-a 30s ease-in-out infinite alternate-reverse;
+}
+
+.workbg-grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  animation: workbg-grain 1.2s steps(4) infinite;
+}
+
+@keyframes workbg-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(8%, 6%, 0) scale(1.12); }
+}
+
+@keyframes workbg-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(-10%, 8%, 0) scale(0.92); }
+}
+
+@keyframes workbg-drift-c {
+  from { transform: translate3d(-6%, 0, 0) scale(0.95); }
+  to { transform: translate3d(6%, -6%, 0) scale(1.1); }
+}
+
+@keyframes workbg-grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-1%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ── heading ──────────────────────────────────────────────── */
+
+.workhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 9vh;
+}
+
+.workheading {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 9vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.workheading-count {
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+  letter-spacing: 0;
+}
+
+.workheadside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  text-align: right;
+}
+
+.workarchive {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #0b0b0b;
+  color: #f5efe2;
+  text-decoration: none;
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.workarchive:hover,
+.workarchive:focus-visible {
+  background: #a3121c;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.workhint {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+.workstage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-block: 6vh;
+}
+
+/* minimal mode / reduced motion: a still background, switched without motion */
+.work-still .workbg-blob,
+.work-still .workbg-grain {
+  animation: none;
+}
+
+.work-still,
+.work-still .workbg,
+.work-still.work-entered .workbg {
+  transition: none;
+}
+
+@media (max-width: 720px) {
+  .work {
+    padding-top: 20vh;
+  }
+
+  .workhead {
+    margin-bottom: 5vh;
+  }
+
+  .workbg-blob {
+    filter: blur(50px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workbg-blob,
+  .workbg-grain {
+    animation: none;
+  }
+}

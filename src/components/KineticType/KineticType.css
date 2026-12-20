@@ -1,0 +1,11 @@
+/* letters split for the kinetic headlines: words never break apart, letters move on their own */
+.kword {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.kchar {
+  display: inline-block;
+  transform-origin: 50% 70%;
+  will-change: transform;
+}

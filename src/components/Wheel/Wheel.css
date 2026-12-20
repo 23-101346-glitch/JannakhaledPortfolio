@@ -1,0 +1,70 @@
+.wheel {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--paper, #fff);
+}
+
+.wheelstage {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+}
+
+.wheeltitle {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: min(92vw, 900px);
+  margin: 0 0 0 calc(min(92vw, 900px) / -2);
+  font-family: 'Instrument Serif', 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(32px, 4.4vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink, #0b0b0b);
+}
+
+.wheeltitle em {
+  color: #a3121c;
+}
+
+.wheelworld {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.wheelcard {
+  position: absolute;
+  left: calc(var(--wheel-cw, 240px) / -2);
+  top: calc(var(--wheel-cw, 240px) * -0.3125);
+  width: var(--wheel-cw, 240px);
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e9e6df;
+  box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.5);
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.wheelcard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media (max-width: 719px) {
+  .wheeltitle {
+    top: 16%;
+  }
+}

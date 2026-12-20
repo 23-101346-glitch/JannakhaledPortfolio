@@ -1,0 +1,243 @@
+.intro {
+  position: relative;
+  padding: 22vh var(--gutter) 18vh;
+  color: #0b0b0b;
+}
+
+.intro-floats {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.intro-float {
+  position: absolute;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.35);
+}
+
+.intro-float-a {
+  right: 4vw;
+  top: 6vh;
+  width: clamp(110px, 13vw, 200px);
+  aspect-ratio: 3 / 4;
+}
+
+.intro-float-b {
+  left: 3vw;
+  bottom: 4vh;
+  width: clamp(90px, 9vw, 150px);
+  aspect-ratio: 3 / 4;
+  opacity: 0.9;
+}
+
+.intro-float-c {
+  right: 22vw;
+  bottom: -6vh;
+  width: clamp(80px, 8vw, 130px);
+  aspect-ratio: 3 / 4;
+  filter: blur(2px);
+  opacity: 0.8;
+}
+
+.intro-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4vh;
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.intro-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a3121c;
+  animation: intro-pulse 2s ease-in-out infinite;
+}
+
+@keyframes intro-pulse {
+  50% { transform: scale(1.6); opacity: 0.5; }
+}
+
+.intro-statement {
+  max-width: 17ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.3rem, 6.4vw, 7.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  text-wrap: pretty;
+}
+
+.intro-item {
+  color: #0b0b0b;
+}
+
+.intro-pic {
+  display: inline-block;
+  width: 1.7em;
+  height: 0.78em;
+  margin-right: 0.18em;
+  vertical-align: -0.04em;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.intro-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.intro-mark {
+  position: relative;
+  color: #a3121c;
+  white-space: nowrap;
+}
+
+.intro-marksvg {
+  position: absolute;
+  left: 0;
+  right: 0.3em;
+  bottom: -0.08em;
+  width: calc(100% - 0.3em);
+  height: 0.16em;
+  overflow: visible;
+}
+
+.intro-markline {
+  fill: none;
+  stroke: #a3121c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+
+.intro .intro-mark {
+  color: #a3121c !important;
+}
+
+.intro-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 8vh;
+}
+
+.intro-note {
+  max-width: 38ch;
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.5;
+  color: #3b3a35;
+}
+
+.intro-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: #0b0b0b;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  letter-spacing: -0.03em;
+}
+
+.intro-morecircle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid #0b0b0b;
+  overflow: hidden;
+  transition: border-color 0.4s ease;
+}
+
+.intro-morecircle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #a3121c;
+  transform: scale(0);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.intro-morecircle svg {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.3s ease;
+}
+
+.intro-more:hover .intro-morecircle,
+.intro-more:focus-visible .intro-morecircle {
+  border-color: #a3121c;
+}
+
+.intro-more:hover .intro-morecircle::before,
+.intro-more:focus-visible .intro-morecircle::before {
+  transform: scale(1);
+}
+
+.intro-more:hover .intro-morecircle svg,
+.intro-more:focus-visible .intro-morecircle svg {
+  stroke: #f5efe2;
+  transform: rotate(45deg);
+}
+
+.intro-more:focus-visible {
+  outline: 2px solid #0b0b0b;
+  outline-offset: 6px;
+  border-radius: 999px;
+}
+
+.intro-still .intro-dot {
+  animation: none;
+}
+
+@media (max-width: 720px) {
+  .intro {
+    padding: 14vh var(--gutter) 12vh;
+  }
+
+  .intro-float-c {
+    display: none;
+  }
+
+  .intro-float-a {
+    top: 2vh;
+    opacity: 0.85;
+  }
+
+  .intro-morecircle {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-dot {
+    animation: none;
+  }
+}

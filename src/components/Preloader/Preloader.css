@@ -1,0 +1,96 @@
+.preloader {
+  --bottom: 0;
+  position: fixed;
+  inset: 0 -10vw;
+  z-index: 300;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: max(22px, env(safe-area-inset-top, 0px)) calc(10vw + var(--gutter)) max(26px, env(safe-area-inset-bottom, 0px));
+  background: #f5efe2;
+  color: #a3121c;
+  border-radius: 0 0 50% 50% / 0 0 calc(var(--bottom) * 22vh) calc(var(--bottom) * 22vh);
+}
+
+.is-loading,
+.is-loading body {
+  overflow: hidden;
+}
+
+.preloader-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.preloader-rise {
+  display: block;
+}
+
+.preloader-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.preloader-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+
+.preloader-logo sup {
+  font-size: 0.5em;
+}
+
+.preloader-meta,
+.preloader-line {
+  font-family: var(--font-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.preloader-center {
+  display: grid;
+  place-items: center;
+}
+
+.preloader-count {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(7rem, 30vw, 30rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.preloader-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preloader-line {
+  animation: preloader-line 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes preloader-line {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.preloader-track {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(163, 18, 28, 0.15);
+  overflow: hidden;
+}
+
+.preloader-bar {
+  display: block;
+  height: 100%;
+  background: #a3121c;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
