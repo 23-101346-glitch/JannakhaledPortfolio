@@ -1,0 +1,29 @@
+{
+  "name": "janna-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "db:build": "node supabase/seed/build.mjs",
+    "db:test": "node --test supabase/tests/security.test.mjs",
+    "postman:build": "node docs/postman/build-collection.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.27",
+    "matter-js": "^0.20.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.2.1",
+    "pg": "^8.23.1",
+    "vite": "^8.3.5"
+  }
+}

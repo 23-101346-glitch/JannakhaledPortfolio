@@ -1,0 +1,97 @@
+erDiagram
+  direction LR
+  ADMINS |o--o{ PROJECTS : "creates / edits (1:N)"
+  CATEGORIES |o--o{ PROJECTS : "contains (1:N)"
+  PROJECTS ||--o{ PROJECT_IMAGES : "has (1:N)"
+  PROJECTS ||--o{ PROJECT_TOOLS : "uses (M:N)"
+  TOOLS ||--o{ PROJECT_TOOLS : "used in (M:N)"
+  ADMINS |o--o{ CONTACT_MESSAGES : "handles (1:N)"
+
+  ADMINS {
+    uuid user_id PK,FK "auth.users.id"
+    text email
+    text display_name
+    timestamptz created_at
+  }
+  CATEGORIES {
+    uuid id PK
+    text name UK
+    text slug UK
+    text description
+    int sort_order
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  PROJECTS {
+    uuid id PK
+    uuid category_id FK "categories.id, SET NULL"
+    uuid created_by FK "admins.user_id"
+    uuid updated_by FK "admins.user_id"
+    text title
+    text slug UK
+    text project_type
+    text target_audience
+    text summary
+    text headline
+    text description
+    text problem
+    text process
+    text role
+    text client
+    date start_date
+    date end_date
+    text thumbnail_path "storage"
+    text thumbnail_alt
+    jsonb theme
+    text intro_style
+    text live_url
+    text prototype_url
+    text repo_url
+    bool is_published
+    bool is_featured
+    bool is_placeholder
+    int sort_order
+    timestamptz published_at
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  PROJECT_IMAGES {
+    uuid id PK
+    uuid project_id FK "projects.id, CASCADE"
+    text kind "gallery wireframe final_ui process"
+    text storage_path
+    text url
+    text alt
+    text caption
+    int sort_order
+    timestamptz created_at
+  }
+  TOOLS {
+    uuid id PK
+    text name UK
+    text slug UK
+    text kind "software language framework tool"
+    text category_label
+    text icon
+    text accent
+    text logo_path "storage"
+    smallint level "1-5"
+    bool show_in_toolbox
+    int sort_order
+  }
+  PROJECT_TOOLS {
+    uuid project_id PK,FK "projects.id, CASCADE"
+    uuid tool_id PK,FK "tools.id, CASCADE"
+  }
+  CONTACT_MESSAGES {
+    uuid id PK
+    uuid handled_by FK "admins.user_id, SET NULL"
+    text name
+    text email
+    text subject
+    text_array topics
+    text message
+    text status "new read replied archived"
+    timestamptz handled_at
+    timestamptz created_at
+  }
