@@ -1,0 +1,111 @@
+// The same words that live in the Supabase `pages`, `process_steps` and `faqs` tables.
+// They are only used while the database is loading or can't be reached, so a page is
+// never empty. Edit the real copy in the database (dashboard), not here.
+
+export const pageDefaults = {
+  home: { nav_label: 'Home', nav_note: 'Start here', kicker: 'Portfolio · 2026', title: 'Janna Khaled', intro: 'A UX/UI designer who also builds what she designs.', seo_title: 'Janna Khaled — UX/UI & web designer', sort_order: 0, in_main_menu: true },
+  work: { nav_label: 'Work', nav_note: 'Projects & case studies', kicker: 'Selected work', title: 'Work', intro: 'Apps, websites, brands and the odd browser game — each one designed, and most of them built.', seo_title: 'Work — Janna Khaled', sort_order: 1, in_main_menu: true },
+  about: { nav_label: 'About', nav_note: 'Who’s behind this', kicker: 'About', title: 'Janna', intro: 'A UX/UI designer who builds what she designs.', seo_title: 'About — Janna Khaled', sort_order: 2, in_main_menu: true },
+  services: {
+    nav_label: 'Services',
+    nav_note: 'What I can do for you',
+    kicker: 'Services',
+    title: 'What I',
+    title_accent: 'can do for you',
+    intro: 'I work across the whole path of a digital product — from the first question about who it is for, to an interface that is built, tested and shipped.',
+    body: { promise: 'Every service ends with something real: a tested prototype, a working site or a system someone else can pick up.', cta: 'Have a project in mind?' },
+    seo_title: 'Services — Janna Khaled',
+    sort_order: 3,
+    in_main_menu: true,
+  },
+  process: {
+    nav_label: 'Process',
+    nav_note: 'How a project moves',
+    kicker: 'Process',
+    title: 'How a project',
+    title_accent: 'moves',
+    intro: 'Five steps, in this order, every time. The steps stay the same; what changes is how long each one takes.',
+    body: { note: 'The order matters more than the tools: people first, pixels later, code last — and then back to people to test it.' },
+    seo_title: 'Process — Janna Khaled',
+    sort_order: 4,
+    in_main_menu: true,
+  },
+  toolbox: {
+    nav_label: 'Toolbox',
+    nav_note: 'Tools & skills',
+    kicker: 'Toolbox',
+    title: 'Made',
+    title_accent: 'with',
+    intro: 'The software, languages and skills behind the work. Design happens in Figma and Illustrator, 3D in Blender, and everything ends up in code.',
+    body: { skills_title: 'Skills', tools_title: 'Tools' },
+    seo_title: 'Toolbox — Janna Khaled',
+    sort_order: 5,
+    in_main_menu: false,
+  },
+  index: {
+    nav_label: 'Index',
+    nav_note: 'Every project, at a glance',
+    kicker: 'Index',
+    title: 'Index of',
+    title_accent: 'work',
+    intro: 'Every published project in one list — year, type and category — for when you just want the facts.',
+    seo_title: 'Index — Janna Khaled',
+    sort_order: 6,
+    in_main_menu: false,
+  },
+  faq: {
+    nav_label: 'FAQ',
+    nav_note: 'Questions people ask',
+    kicker: 'FAQ',
+    title: 'Good',
+    title_accent: 'questions',
+    intro: 'The things people usually ask before we start working together.',
+    body: { still: 'Still have a question?' },
+    seo_title: 'FAQ — Janna Khaled',
+    sort_order: 7,
+    in_main_menu: false,
+  },
+  colophon: {
+    nav_label: 'Colophon',
+    nav_note: 'How this site is built',
+    kicker: 'Colophon',
+    title: 'How this',
+    title_accent: 'site is built',
+    intro: 'This portfolio is designed and built by me. Here is what it is made of.',
+    body: {
+      stack: [
+        { name: 'React + Vite', role: 'The interface and the build' },
+        { name: 'Supabase', role: 'Database, storage, login and the contact form' },
+        { name: 'GSAP + Lenis', role: 'Scroll animation and smooth scrolling' },
+        { name: 'Three.js', role: 'The water effect on the home page' },
+        { name: 'Bricolage Grotesque + Inter Tight', role: 'Display and text typefaces' },
+      ],
+      notes: [
+        'Every page reads its words from the database, so the site can change without new code.',
+        'The admin dashboard is protected by Supabase Auth and Row Level Security.',
+        'Prefer things still? Switch Creative mode off and every animation stops.',
+      ],
+    },
+    seo_title: 'Colophon — Janna Khaled',
+    sort_order: 8,
+    in_main_menu: false,
+  },
+  contact: { nav_label: 'Contact', nav_note: 'Say hi', kicker: 'Contact', title: 'Let’s', title_accent: 'talk', intro: 'Tell me about your project, a role, or just say hi — I read every message.', seo_title: 'Contact — Janna Khaled', sort_order: 9, in_main_menu: true },
+};
+
+export const faqDefaults = [
+  { id: 'f0', topic: 'Work', question: 'What kind of work do you do?', answer: 'UX/UI design for apps and websites, web design that I also build in React, interactive prototypes — and 3D, logos and brand identity, illustration and posters.' },
+  { id: 'f1', topic: 'Work', question: 'Do you only design, or do you build too?', answer: 'Both. I design in Figma and then build the front-end in React, so the motion and details survive the handover.' },
+  { id: 'f2', topic: 'Work', question: 'Which tools do you use?', answer: 'Figma and Adobe Illustrator for design, Blender for 3D, and HTML, CSS, JavaScript and React for building. The Toolbox page has the full list.' },
+  { id: 'f3', topic: 'Process', question: 'How does a project usually start?', answer: 'With a conversation about who the product is for and what it needs to do. From there I follow the five steps on the Process page.' },
+  { id: 'f4', topic: 'Process', question: 'Can I see how you think, not just the final screens?', answer: 'Yes — every case study shows the question, the process and the outcome, not just the final screens.' },
+  { id: 'f5', topic: 'Contact', question: 'How do I get in touch?', answer: 'Use the form on the Contact page. It goes straight to me, and I reply as soon as I can.' },
+];
+
+export const stepDefaults = [
+  { id: 's0', title: 'Research', summary: 'Start with people: who is this for, and what do they actually need?', details: 'Interviews, a look at what already exists, and a clear question to answer. Nothing gets drawn until I can say who it is for in one sentence.', outputs: ['User questions', 'Competitor review', 'Problem statement'] },
+  { id: 's1', title: 'Ideation', summary: 'Lots of rough ideas, fast. Sketches before pixels.', details: 'Many directions on paper, then the two or three that answer the question best. Cheap to make, cheap to throw away.', outputs: ['Sketches', 'User flows', 'Concept directions'] },
+  { id: 's2', title: 'Wireframing', summary: 'Structure first — layout, flow and hierarchy in plain grey boxes.', details: 'Grey boxes keep the conversation about structure: what comes first, what can wait, and how someone gets from A to B.', outputs: ['Wireframes', 'Site map', 'Content hierarchy'] },
+  { id: 's3', title: 'UI design', summary: 'Colour, type and motion: the part where it gets a personality.', details: 'A visual system — colour, type, components and motion — applied to every screen, so the product feels like one thing.', outputs: ['Visual system', 'Final screens', 'Motion notes'] },
+  { id: 's4', title: 'Prototyping', summary: 'Click it, test it, break it — then build it for real, often in React.', details: 'A clickable prototype to test with real people, then the real thing in code, so what ships is what was designed.', outputs: ['Clickable prototype', 'Usability notes', 'Working build'] },
+];

@@ -1,0 +1,477 @@
+.ab {
+  position: relative;
+  color: #0b0b0b;
+}
+
+/* ── hero ─────────────────────────────────────────────────── */
+
+.ab-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18vh var(--gutter) calc(var(--cta-top, 80px) + 3vh);
+  overflow: hidden;
+}
+
+.ab-kicker {
+  margin: 0 0 1vh;
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ab-name {
+  display: flex;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(5rem, 29vw, 34rem);
+  line-height: 0.78;
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+}
+
+.ab-lettermask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.ab-letter {
+  display: block;
+}
+
+.ab-name .ab-lettermask:nth-child(2) .ab-letter {
+  color: #a3121c;
+}
+
+.ab-hangs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ab-hang {
+  position: absolute;
+  border-radius: 18px;
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.45);
+  transform-origin: 50% -40px;
+}
+
+/* a little string each artwork hangs from */
+.ab-hang-a {
+  left: 8vw;
+  top: 10vh;
+  width: clamp(110px, 12vw, 190px);
+  rotate: -8deg;
+}
+
+.ab-hang-b {
+  left: 46vw;
+  top: 4vh;
+  width: clamp(90px, 9vw, 150px);
+  rotate: 6deg;
+}
+
+.ab-hang-c {
+  right: 7vw;
+  top: 14vh;
+  width: clamp(120px, 14vw, 220px);
+  rotate: -4deg;
+}
+
+.ab-role {
+  align-self: flex-end;
+  margin: 3vh 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 2.6vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-align: right;
+}
+
+/* ── story ────────────────────────────────────────────────── */
+
+.ab-story {
+  display: grid;
+  gap: 4vh;
+  padding: 16vh var(--gutter);
+}
+
+.ab-storyp {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 4.4vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.ab-storyp:nth-of-type(n + 2) {
+  justify-self: end;
+  max-width: 28ch;
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: #3b3a35;
+}
+
+/* ── principles: a stacking deck ──────────────────────────── */
+
+.ab-sectiontitle {
+  margin: 0 0 6vh;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6vw, 6.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.ab-sectiontitle em {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #0b0b0b;
+}
+
+.ab-principles {
+  padding: 8vh var(--gutter) 10vh;
+}
+
+.ab-principle {
+  position: sticky;
+  top: 16vh;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 4vw;
+  min-height: 50vh;
+  margin-bottom: 6vh;
+  padding: clamp(26px, 5vw, 70px);
+  border-radius: 34px;
+  transform-origin: 50% 0;
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.5);
+}
+
+.ab-principle-0 {
+  background: #a3121c;
+  color: #f5efe2;
+}
+
+.ab-principle-1 {
+  background: #f5efe2;
+}
+
+.ab-principle-2 {
+  background: #0b0b0b;
+  color: #f5efe2;
+}
+
+.ab-principlenum {
+  font-family: var(--font-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ab-principletitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 7vw, 7.6rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+
+.ab-principletext {
+  grid-column: 2;
+  align-self: end;
+  max-width: 36ch;
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  line-height: 1.45;
+}
+
+/* ── steps ────────────────────────────────────────────────── */
+
+.ab-steps {
+  padding: 10vh var(--gutter);
+}
+
+.ab-steplist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-stepchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px 14px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1.5px #0b0b0b;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.3rem, 2.4vw, 2.4rem);
+  letter-spacing: -0.035em;
+  transition: background 0.35s ease, color 0.35s ease, transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.ab-stepchip span {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: #a3121c;
+  color: #f5efe2;
+  font-family: var(--font-text);
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.ab-stepchip:hover {
+  background: #0b0b0b;
+  color: #f5efe2;
+  transform: rotate(-3deg) translateY(-4px);
+}
+
+.ab-end {
+  display: grid;
+  place-items: center;
+  padding: 10vh var(--gutter) 0;
+}
+
+.ab-endlink {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 7vw, 7rem);
+  letter-spacing: -0.055em;
+  color: #0b0b0b;
+  text-decoration: none;
+  background: linear-gradient(#a3121c, #a3121c) 0 92% / 0 0.08em no-repeat;
+  transition: background-size 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.ab-endlink:hover,
+.ab-endlink:focus-visible {
+  background-size: 100% 0.08em;
+  outline: none;
+}
+
+.ab-still .ab-stepchip,
+.ab-still .ab-endlink {
+  transition: none;
+}
+
+.ab-still .ab-principle {
+  position: relative;
+  top: auto;
+}
+
+@media (max-width: 720px) {
+  .ab-hero {
+    padding-bottom: 6vh;
+  }
+
+  .ab-hang-a {
+    top: 14vh;
+  }
+
+  .ab-hang-c {
+    top: 24vh;
+  }
+
+  .ab-principle {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 42vh;
+  }
+
+  .ab-principletext {
+    grid-column: 1;
+  }
+
+  .ab-storyp:nth-of-type(n + 2) {
+    justify-self: start;
+  }
+}
+
+/* ── portrait (from the profile, when one is uploaded) ─────── */
+
+.ab-avatar {
+  position: relative;
+  width: clamp(200px, 24vw, 340px);
+  margin: 0;
+  rotate: -3deg;
+}
+
+.ab-avatar img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  object-fit: cover;
+  object-position: 50% 30%;
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.45);
+}
+
+/* a handwritten note beside the photo */
+.ab-avatarnote {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 18%;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  rotate: 6deg;
+  font-family: var(--font-hand);
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  line-height: 1;
+  color: #a3121c;
+  white-space: nowrap;
+}
+
+.ab-avatararrow {
+  order: -1;
+  width: 52px;
+  height: 36px;
+  translate: 0 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 719px) {
+  .ab-avatarnote {
+    left: auto;
+    right: -6px;
+    top: auto;
+    bottom: -38px;
+    rotate: -4deg;
+  }
+
+  .ab-avatararrow {
+    display: none;
+  }
+}
+
+/* ── services ─────────────────────────────────────────────── */
+
+.ab-services {
+  padding: 10vh var(--gutter);
+}
+
+.ab-servicelist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-service {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid rgba(11, 11, 11, 0.14);
+  border-radius: 28px;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.ab-service:hover {
+  background: #0b0b0b;
+  color: #f5efe2;
+}
+
+.ab-servicenum {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #a3121c;
+}
+
+.ab-servicetitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.ab-servicetext {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+/* ── testimonials ─────────────────────────────────────────── */
+
+.ab-quotes {
+  padding: 10vh var(--gutter);
+}
+
+.ab-quotelist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 18px;
+}
+
+.ab-quote {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: 28px;
+  background: #f5efe2;
+}
+
+.ab-quotetext {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.ab-quoteby {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.ab-quoteby strong {
+  display: block;
+}
+
+.ab-quoterole {
+  display: block;
+  opacity: 0.65;
+}
+
+.ab-quoteavatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
